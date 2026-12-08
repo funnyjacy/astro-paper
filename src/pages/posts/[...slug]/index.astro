@@ -226,6 +226,14 @@ const ogImage = ogImageUrl
         "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
       link.href = "#" + heading.id;
 
+      // The "#" is decorative; hide it from assistive technology. The link's
+      // accessible name comes from the heading via aria-labelledby, so the
+      // heading text stays intact and the link is still announced. Do not
+      // name the heading itself: screen readers such as NVDA treat a named
+      // heading as replacing its content, which hides this link from browse
+      // mode.
+      link.setAttribute("aria-labelledby", heading.id);
+
       const span = document.createElement("span");
       span.ariaHidden = "true";
       span.innerText = "#";
